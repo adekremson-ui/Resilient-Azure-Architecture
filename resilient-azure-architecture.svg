@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#F7F9FC"/>
+<text x="700" y="44" text-anchor="middle" font-family="Segoe UI" font-size="30" font-weight="700" fill="#17365D">Zone-Redundant and Multi-Region Azure Architecture</text>
+<rect x="560" y="78" width="280" height="74" rx="12" fill="#0078D4"/>
+<text x="700" y="108" text-anchor="middle" font-family="Segoe UI" font-size="21" font-weight="700" fill="white">Global Users</text>
+<text x="700" y="136" text-anchor="middle" font-family="Segoe UI" font-size="16" fill="white">Students • Faculty • Administrators</text>
+<rect x="500" y="190" width="400" height="86" rx="12" fill="#50E6FF" stroke="#0078D4" stroke-width="3"/>
+<text x="700" y="220" text-anchor="middle" font-family="Segoe UI" font-size="21" font-weight="700" fill="#17365D">Azure Front Door Premium</text>
+<text x="700" y="248" text-anchor="middle" font-family="Segoe UI" font-size="15" fill="#17365D">WAF • TLS • Caching • Health probes • Anycast</text>
+<line x1="700" y1="152" x2="700" y2="190" stroke="#44546A" stroke-width="3"/>
+<polygon points="700,190 690,174 710,174" fill="#44546A"/>
+
+<rect x="60" y="330" width="560" height="360" rx="16" fill="#DCEAF7" stroke="#0078D4" stroke-width="3"/>
+<text x="340" y="368" text-anchor="middle" font-family="Segoe UI" font-size="24" font-weight="700" fill="#17365D">Primary — East US</text>
+<rect x="100" y="390" width="480" height="66" rx="10" fill="#5B9BD5"/>
+<text x="340" y="417" text-anchor="middle" font-family="Segoe UI" font-size="19" font-weight="700" fill="white">App Service Premium V3 P1v3</text>
+<text x="340" y="443" text-anchor="middle" font-family="Segoe UI" font-size="15" fill="white">3 instances • Zone redundancy • Autoscale</text>
+<rect x="100" y="478" width="220" height="74" rx="10" fill="#70AD47"/>
+<text x="210" y="506" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">Azure SQL</text>
+<text x="210" y="532" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">GP 4 vCore • ZR • Primary</text>
+<rect x="360" y="478" width="220" height="74" rx="10" fill="#ED7D31"/>
+<text x="470" y="506" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">Blob Storage</text>
+<text x="470" y="532" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">GZRS / ZRS • 3 TB</text>
+<rect x="100" y="576" width="480" height="70" rx="10" fill="#A5A5A5"/>
+<text x="340" y="604" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">Azure Monitor • Log Analytics • Defender for Cloud</text>
+<text x="340" y="630" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">Metrics • Diagnostic logs • Alerts • Diagnostic settings</text>
+
+<rect x="780" y="330" width="560" height="360" rx="16" fill="#E2F0D9" stroke="#70AD47" stroke-width="3"/>
+<text x="1060" y="368" text-anchor="middle" font-family="Segoe UI" font-size="24" font-weight="700" fill="#17365D">Secondary — West US</text>
+<rect x="820" y="390" width="480" height="66" rx="10" fill="#5B9BD5"/>
+<text x="1060" y="417" text-anchor="middle" font-family="Segoe UI" font-size="19" font-weight="700" fill="white">App Service Premium V3 P1v3</text>
+<text x="1060" y="443" text-anchor="middle" font-family="Segoe UI" font-size="15" fill="white">3 instances • Warm standby • Zone redundancy</text>
+<rect x="820" y="478" width="220" height="74" rx="10" fill="#70AD47"/>
+<text x="930" y="506" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">SQL Read-Write Replica</text>
+<text x="930" y="532" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">Geo-replica • Failover Group</text>
+<rect x="1080" y="478" width="220" height="74" rx="10" fill="#ED7D31"/>
+<text x="1190" y="506" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">Blob Replica</text>
+<text x="1190" y="532" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">Geo-replication • Read access</text>
+<rect x="820" y="576" width="480" height="70" rx="10" fill="#A5A5A5"/>
+<text x="1060" y="604" text-anchor="middle" font-family="Segoe UI" font-size="18" font-weight="700" fill="white">Azure Monitor • Diagnostics • Alerts</text>
+<text x="1060" y="630" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="white">Regional health and latency observability</text>
+
+<line x1="600" y1="276" x2="340" y2="330" stroke="#44546A" stroke-width="4"/>
+<line x1="800" y1="276" x2="1060" y2="330" stroke="#44546A" stroke-width="4"/>
+<line x1="320" y1="515" x2="820" y2="515" stroke="#4472C4" stroke-width="4" stroke-dasharray="12,8"/>
+<text x="700" y="502" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="700" fill="#4472C4">SQL replication / failover listener</text>
+<line x1="580" y1="515" x2="820" y2="515" stroke="#4472C4" stroke-width="4"/>
+
+<text x="700" y="730" text-anchor="middle" font-family="Segoe UI" font-size="17" fill="#44546A">Recovery strategy: Front Door removes unhealthy regions • SQL Failover Group manages database failover • Storage is GZRS where available • DNS is represented by Front Door endpoints</text>
+<text x="700" y="760" text-anchor="middle" font-family="Segoe UI" font-size="15" fill="#44546A">Failure domains: instances and zones within each region; independent regional origin for disaster recovery</text>
+<text x="700" y="790" text-anchor="middle" font-family="Segoe UI" font-size="14" fill="#44546A">Note: Azure regions, SKUs and feature availability must be checked in the target subscription before deployment.</text>
+</svg>
